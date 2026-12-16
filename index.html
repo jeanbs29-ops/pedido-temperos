@@ -6,11 +6,10 @@
   <title>Pedido de Temperos</title>
   <style>
     :root {
-      /* Paleta estilo Google Forms original */
-      --theme-color: #673ab7;       /* Roxo principal do cabeçalho/borda */
-      --theme-dark: #512da8;        /* Roxo escuro para hover */
-      --theme-light: #ede7f6;       /* Lilás claro para destaque */
-      --bg-page: #f0ebf8;           /* Fundo lilás suave da página */
+      /* Altere aqui para a cor exata que você quer no topo e nos detalhes */
+      --theme-color: #673ab7;
+      --theme-light: #ede7f6;
+      --bg-page: #f0ebf8;
       --card-bg: #ffffff;
       --text-main: #202124;
       --text-muted: #5f6368;
@@ -38,15 +37,14 @@
       padding: 12px;
     }
 
-    /* Banner de Imagem no Topo (igual ao Google Forms) */
+    /* Banner de Imagem no Topo */
     .header-banner {
       width: 100%;
       height: 160px;
       border-radius: 8px;
       overflow: hidden;
       margin-bottom: 12px;
-      background: linear-gradient(135deg, #4a148c, #7b1fa2);
-      position: relative;
+      background-color: var(--theme-color);
       box-shadow: 0 1px 3px rgba(0,0,0,0.12);
     }
 
@@ -57,7 +55,6 @@
       display: block;
     }
 
-    /* Cartões estilo Google Forms */
     .card {
       background: var(--card-bg);
       border-radius: 8px;
@@ -67,7 +64,6 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
 
-    /* Cartão de Título com faixa superior colorida */
     .title-card {
       border-top: 10px solid var(--theme-color);
     }
@@ -151,7 +147,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
@@ -164,25 +160,13 @@
       background-color: var(--theme-light);
     }
 
-    /* Miniatura da imagem do tempero */
-    .product-img {
-      width: 52px;
-      height: 52px;
-      border-radius: 6px;
-      object-fit: cover;
-      background-color: #f1f3f4;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
     .product-info {
       flex: 1;
-      min-width: 0;
     }
 
     .product-name {
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       display: block;
       color: var(--text-main);
     }
@@ -195,8 +179,8 @@
     .qty-controls {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
     .btn-qty {
@@ -219,18 +203,29 @@
       background: var(--theme-light);
     }
 
+    /* Número perfeitamente centralizado e sem setas laterais */
     .qty-input {
-      width: 42px;
+      width: 46px;
+      height: 34px;
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 6px 0;
+      padding: 0;
+      line-height: 34px;
       background: #fff;
+      color: var(--text-main);
+      -moz-appearance: textfield;
+      appearance: textfield;
     }
 
-    /* Barra inferior fixa */
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
     .footer-bar {
       position: fixed;
       bottom: 0;
@@ -284,13 +279,11 @@
 <body>
 
   <div class="container">
-    <!-- IMAGEM DE CAPA / BANNER DO TOPO -->
-    <!-- Coloque um ficheiro "banner.jpg" na mesma pasta no GitHub/Vercel ou altere o src -->
+    <!-- BANNER DO TOPO -->
     <div class="header-banner">
       <img src="banner.jpg" alt="Pedido de Temperos" onerror="this.style.display='none'">
     </div>
 
-    <!-- CARTÃO DE TÍTULO E INSTRUÇÕES -->
     <div class="card title-card">
       <h1>Pedido de Temperos</h1>
       <p>
@@ -300,19 +293,17 @@
       <div class="required-legend">* Indica uma pergunta obrigatória</div>
     </div>
 
-    <!-- IDENTIFICAÇÃO -->
     <div class="card">
       <div class="form-group">
-        <label for="clienteNome">Seu nome<span>*</span></label>
+        <label for="clienteNome">Seu nome <span>*</span></label>
         <input type="text" id="clienteNome" placeholder="Sua resposta" required>
       </div>
       <div class="form-group">
-        <label for="comercioNome">Nome do Comércio<span>*</span></label>
+        <label for="comercioNome">Nome do Comércio <span>*</span></label>
         <input type="text" id="comercioNome" placeholder="Sua resposta" required>
       </div>
     </div>
 
-    <!-- CATÁLOGO DE PRODUTOS -->
     <div class="card">
       <h2>Quantidade em pacotes (c/ 10 un.)</h2>
 
@@ -324,7 +315,6 @@
     </div>
   </div>
 
-  <!-- RODAPÉ FIXO -->
   <div class="footer-bar">
     <div class="footer-content">
       <div class="summary-text">
@@ -338,38 +328,33 @@
   </div>
 
   <script>
-    // 1. COLOQUE SEU NÚMERO DE WHATSAPP AQUI (55 + DDD + Número)
-    const WHATSAPP_NUMERO = "5527999999999";
+    // SUBSTITUA PELO SEU NÚMERO DE WHATSAPP (55 + DDD + Número)
+    const WHATSAPP_NUMERO = "5527998291641";
 
-    // 2. LISTA DE PRODUTOS + NOME DA IMAGEM DE CADA UM
-    // Basta subir as imagens com estes nomes na mesma pasta (ou pasta img/)
     const produtos = [
-      { nome: "Açafrão 70g", img: "img/acafrao.jpg" },
-      { nome: "Ana Maria 50g", img: "img/ana-maria.jpg" },
-      { nome: "Bicarbonato de Sódio 100g", img: "img/bicarbonato.jpg" },
-      { nome: "Caldo de Carne 80g", img: "img/caldo-carne.jpg" },
-      { nome: "Caldo de Galinha 80g", img: "img/caldo-galinha.jpg" },
-      { nome: "Canela em Pó 70g", img: "img/canela.jpg" },
-      { nome: "Chimichurri 50g", img: "img/chimichurri.jpg" },
-      { nome: "Colorau 80g", img: "img/colorau.jpg" },
-      { nome: "Edu Guedes 50g", img: "img/edu-guedes.jpg" },
-      { nome: "Lemon Pepper 50g", img: "img/lemon-pepper.jpg" },
-      { nome: "Limão e Ervas Finas 50g", img: "img/limao-ervas.jpg" },
-      { nome: "Orégano 20g", img: "img/oregano.jpg" },
-      { nome: "Páprica Defumada 80g", img: "img/paprica-defumada.jpg" },
-      { nome: "Páprica Doce 80g", img: "img/paprica-doce.jpg" },
-      { nome: "Páprica Picante 80g", img: "img/paprica-picante.jpg" },
-      { nome: "Pega Esposa 40g", img: "img/pega-esposa.jpg" },
-      { nome: "Pega Marido 40g", img: "img/pega-marido.jpg" },
-      { nome: "Pimenta Calabresa 40g", img: "img/pimenta-calabresa.jpg" },
-      { nome: "Pimenta do Reino 70g", img: "img/pimenta-reino.jpg" },
-      { nome: "Tempero Baiano 70g", img: "img/tempero-baiano.jpg" },
-      { nome: "Tempero Completo 70g", img: "img/tempero-completo.jpg" },
-      { nome: "Tempero para Feijão 50g", img: "img/tempero-feijao.jpg" }
+      "Açafrão 70g",
+      "Ana Maria 50g",
+      "Bicarbonato de Sódio 100g",
+      "Caldo de Carne 80g",
+      "Caldo de Galinha 80g",
+      "Canela em Pó 70g",
+      "Chimichurri 50g",
+      "Colorau 80g",
+      "Edu Guedes 50g",
+      "Lemon Pepper 50g",
+      "Limão e Ervas Finas 50g",
+      "Orégano 20g",
+      "Páprica Defumada 80g",
+      "Páprica Doce 80g",
+      "Páprica Picante 80g",
+      "Pega Esposa 40g",
+      "Pega Marido 40g",
+      "Pimenta Calabresa 40g",
+      "Pimenta do Reino 70g",
+      "Tempero Baiano 70g",
+      "Tempero Completo 70g",
+      "Tempero para Feijão 50g"
     ];
-
-    // Imagem padrão em SVG caso você ainda não tenha subido a foto do item
-    const IMAGEM_PADRAO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23673ab7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>";
 
     const quantidades = {};
     produtos.forEach((_, idx) => quantidades[idx] = 0);
@@ -378,16 +363,15 @@
       const container = document.getElementById("listaProdutos");
       container.innerHTML = "";
 
-      produtos.forEach((item, index) => {
+      produtos.forEach((nome, index) => {
         const qtd = quantidades[index];
         const div = document.createElement("div");
         div.className = `product-item ${qtd > 0 ? "selected" : ""}`;
         div.id = `item-${index}`;
 
         div.innerHTML = `
-          <img src="${item.img}" alt="${item.nome}" class="product-img" onerror="this.onerror=null; this.src='${IMAGEM_PADRAO}';">
           <div class="product-info">
-            <span class="product-name">${item.nome}</span>
+            <span class="product-name">${nome}</span>
             <span class="product-sub">Pacote c/ 10 un.</span>
           </div>
           <div class="qty-controls">
@@ -438,9 +422,9 @@
 
     function filtrarProdutos() {
       const termo = document.getElementById("buscaProduto").value.toLowerCase().trim();
-      produtos.forEach((item, index) => {
+      produtos.forEach((nome, index) => {
         const el = document.getElementById(`item-${index}`);
-        el.style.display = item.nome.toLowerCase().includes(termo) ? "flex" : "none";
+        el.style.display = nome.toLowerCase().includes(termo) ? "flex" : "none";
       });
     }
 
@@ -458,10 +442,10 @@
       const itensSelecionados = [];
       let totalPacotes = 0;
 
-      produtos.forEach((item, index) => {
+      produtos.forEach((nome, index) => {
         const qtd = quantidades[index];
         if (qtd > 0) {
-          itensSelecionados.push(`• ${qtd}x ${item.nome}`);
+          itensSelecionados.push(`• ${qtd}x ${nome}`);
           totalPacotes += qtd;
         }
       });
