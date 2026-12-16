@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de Temperos</title>
+  <style>
+    :root {
+      /* Paleta estilo Google Forms original */
+      --theme-color: #673ab7;       /* Roxo principal do cabeçalho/borda */
+      --theme-dark: #512da8;        /* Roxo escuro para hover */
+      --theme-light: #ede7f6;       /* Lilás claro para destaque */
+      --bg-page: #f0ebf8;           /* Fundo lilás suave da página */
+      --card-bg: #ffffff;
+      --text-main: #202124;
+      --text-muted: #5f6368;
+      --border: #dadce0;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1ebe5d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding-bottom: 100px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Banner de Imagem no Topo (igual ao Google Forms) */
+    .header-banner {
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #4a148c, #7b1fa2);
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .header-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Cartões estilo Google Forms */
+    .card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* Cartão de Título com faixa superior colorida */
+    .title-card {
+      border-top: 10px solid var(--theme-color);
+    }
+
+    .title-card h1 {
+      font-size: 1.75rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .title-card p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .required-legend {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #d93025;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    label span {
+      color: #d93025;
+    }
+
+    input[type="text"],
+    input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="search"]:focus {
+      border-color: var(--theme-color);
+      box-shadow: 0 0 0 2px var(--theme-light);
+    }
+
+    .search-box {
+      margin-bottom: 14px;
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      transition: border-color 0.2s, background-color 0.2s;
+      gap: 12px;
+    }
+
+    .product-item.selected {
+      border-color: var(--theme-color);
+      background-color: var(--theme-light);
+    }
+
+    /* Miniatura da imagem do tempero */
+    .product-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 6px;
+      object-fit: cover;
+      background-color: #f1f3f4;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-name {
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: block;
+      color: var(--text-main);
+    }
+
+    .product-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-qty {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--theme-color);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .btn-qty:active {
+      background: var(--theme-light);
+    }
+
+    .qty-input {
+      width: 42px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 0;
+      background: #fff;
+    }
+
+    /* Barra inferior fixa */
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+
+    .footer-content {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .summary-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--theme-color);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- IMAGEM DE CAPA / BANNER DO TOPO -->
+    <!-- Coloque um ficheiro "banner.jpg" na mesma pasta no GitHub/Vercel ou altere o src -->
+    <div class="header-banner">
+      <img src="banner.jpg" alt="Pedido de Temperos" onerror="this.style.display='none'">
+    </div>
+
+    <!-- CARTÃO DE TÍTULO E INSTRUÇÕES -->
+    <div class="card title-card">
+      <h1>Pedido de Temperos</h1>
+      <p>
+        Faça seu pedido considerando sempre o <strong>pacote fechado (com 10 unidades)</strong> de cada item.<br>
+        Não esqueça de preencher seu nome e o nome do comércio.
+      </p>
+      <div class="required-legend">* Indica uma pergunta obrigatória</div>
+    </div>
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="card">
+      <div class="form-group">
+        <label for="clienteNome">Seu nome <span>*</span></label>
+        <input type="text" id="clienteNome" placeholder="Sua resposta" required>
+      </div>
+      <div class="form-group">
+        <label for="comercioNome">Nome do Comércio <span>*</span></label>
+        <input type="text" id="comercioNome" placeholder="Sua resposta" required>
+      </div>
+    </div>
+
+    <!-- CATÁLOGO DE PRODUTOS -->
+    <div class="card">
+      <h2>Quantidade em pacotes (c/ 10 un.)</h2>
+
+      <div class="search-box">
+        <input type="search" id="buscaProduto" placeholder="Buscar tempero..." oninput="filtrarProdutos()">
+      </div>
+
+      <div class="product-list" id="listaProdutos"></div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ FIXO -->
+  <div class="footer-bar">
+    <div class="footer-content">
+      <div class="summary-text">
+        <strong id="totalPacotes">0 pacotes</strong>
+        <span id="totalUnidades">0 unidades no total</span>
+      </div>
+      <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+        Enviar Pedido
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 1. COLOQUE SEU NÚMERO DE WHATSAPP AQUI (55 + DDD + Número)
+    const WHATSAPP_NUMERO = "5527999999999";
+
+    // 2. LISTA DE PRODUTOS + NOME DA IMAGEM DE CADA UM
+    // Basta subir as imagens com estes nomes na mesma pasta (ou pasta img/)
+    const produtos = [
+      { nome: "Açafrão 70g", img: "img/acafrao.jpg" },
+      { nome: "Ana Maria 50g", img: "img/ana-maria.jpg" },
+      { nome: "Bicarbonato de Sódio 100g", img: "img/bicarbonato.jpg" },
+      { nome: "Caldo de Carne 80g", img: "img/caldo-carne.jpg" },
+      { nome: "Caldo de Galinha 80g", img: "img/caldo-galinha.jpg" },
+      { nome: "Canela em Pó 70g", img: "img/canela.jpg" },
+      { nome: "Chimichurri 50g", img: "img/chimichurri.jpg" },
+      { nome: "Colorau 80g", img: "img/colorau.jpg" },
+      { nome: "Edu Guedes 50g", img: "img/edu-guedes.jpg" },
+      { nome: "Lemon Pepper 50g", img: "img/lemon-pepper.jpg" },
+      { nome: "Limão e Ervas Finas 50g", img: "img/limao-ervas.jpg" },
+      { nome: "Orégano 20g", img: "img/oregano.jpg" },
+      { nome: "Páprica Defumada 80g", img: "img/paprica-defumada.jpg" },
+      { nome: "Páprica Doce 80g", img: "img/paprica-doce.jpg" },
+      { nome: "Páprica Picante 80g", img: "img/paprica-picante.jpg" },
+      { nome: "Pega Esposa 40g", img: "img/pega-esposa.jpg" },
+      { nome: "Pega Marido 40g", img: "img/pega-marido.jpg" },
+      { nome: "Pimenta Calabresa 40g", img: "img/pimenta-calabresa.jpg" },
+      { nome: "Pimenta do Reino 70g", img: "img/pimenta-reino.jpg" },
+      { nome: "Tempero Baiano 70g", img: "img/tempero-baiano.jpg" },
+      { nome: "Tempero Completo 70g", img: "img/tempero-completo.jpg" },
+      { nome: "Tempero para Feijão 50g", img: "img/tempero-feijao.jpg" }
+    ];
+
+    // Imagem padrão em SVG caso você ainda não tenha subido a foto do item
+    const IMAGEM_PADRAO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23673ab7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>";
+
+    const quantidades = {};
+    produtos.forEach((_, idx) => quantidades[idx] = 0);
+
+    function renderizarProdutos() {
+      const container = document.getElementById("listaProdutos");
+      container.innerHTML = "";
+
+      produtos.forEach((item, index) => {
+        const qtd = quantidades[index];
+        const div = document.createElement("div");
+        div.className = `product-item ${qtd > 0 ? "selected" : ""}`;
+        div.id = `item-${index}`;
+
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.nome}" class="product-img" onerror="this.onerror=null; this.src='${IMAGEM_PADRAO}';">
+          <div class="product-info">
+            <span class="product-name">${item.nome}</span>
+            <span class="product-sub">Pacote c/ 10 un.</span>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="btn-qty" onclick="alterarQtd(${index}, -1)">−</button>
+            <input type="number" class="qty-input" id="input-${index}" value="${qtd}" min="0" onchange="definirQtd(${index}, this.value)">
+            <button type="button" class="btn-qty" onclick="alterarQtd(${index}, 1)">+</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function alterarQtd(index, delta) {
+      const novoValor = Math.max(0, (quantidades[index] || 0) + delta);
+      quantidades[index] = novoValor;
+      atualizarItemUI(index);
+      atualizarResumo();
+    }
+
+    function definirQtd(index, valor) {
+      const num = parseInt(valor, 10);
+      quantidades[index] = isNaN(num) || num < 0 ? 0 : num;
+      atualizarItemUI(index);
+      atualizarResumo();
+    }
+
+    function atualizarItemUI(index) {
+      const input = document.getElementById(`input-${index}`);
+      const card = document.getElementById(`item-${index}`);
+      const qtd = quantidades[index];
+
+      input.value = qtd;
+      if (qtd > 0) {
+        card.classList.add("selected");
+      } else {
+        card.classList.remove("selected");
+      }
+    }
+
+    function atualizarResumo() {
+      let totalPct = 0;
+      Object.values(quantidades).forEach(q => totalPct += q);
+      const totalUn = totalPct * 10;
+
+      document.getElementById("totalPacotes").innerText = `${totalPct} ${totalPct === 1 ? 'pacote' : 'pacotes'}`;
+      document.getElementById("totalUnidades").innerText = `${totalUn} unidades no total`;
+    }
+
+    function filtrarProdutos() {
+      const termo = document.getElementById("buscaProduto").value.toLowerCase().trim();
+      produtos.forEach((item, index) => {
+        const el = document.getElementById(`item-${index}`);
+        el.style.display = item.nome.toLowerCase().includes(termo) ? "flex" : "none";
+      });
+    }
+
+    function enviarWhatsApp() {
+      const cliente = document.getElementById("clienteNome").value.trim();
+      const comercio = document.getElementById("comercioNome").value.trim();
+
+      if (!cliente || !comercio) {
+        alert("Por favor, preencha o seu nome e o nome do comércio antes de enviar.");
+        if (!cliente) document.getElementById("clienteNome").focus();
+        else document.getElementById("comercioNome").focus();
+        return;
+      }
+
+      const itensSelecionados = [];
+      let totalPacotes = 0;
+
+      produtos.forEach((item, index) => {
+        const qtd = quantidades[index];
+        if (qtd > 0) {
+          itensSelecionados.push(`• ${qtd}x ${item.nome}`);
+          totalPacotes += qtd;
+        }
+      });
+
+      if (itensSelecionados.length === 0) {
+        alert("Selecione pelo menos 1 pacote de tempero para fazer o pedido.");
+        return;
+      }
+
+      const mensagem = [
+        `*NOVO PEDIDO DE TEMPEROS*`,
+        ``,
+        `*Cliente:* ${cliente}`,
+        `*Comércio:* ${comercio}`,
+        ``,
+        `*Itens (pacotes c/ 10 un.):*`,
+        ...itensSelecionados,
+        ``,
+        `*Total:* ${totalPacotes} ${totalPacotes === 1 ? 'pacote' : 'pacotes'} (${totalPacotes * 10} unidades)`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    }
+
+    renderizarProdutos();
+  </script>
+</body>
+</html>
